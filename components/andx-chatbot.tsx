@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { Send, SlidersHorizontal } from "lucide-react"
+import { Send, SlidersHorizontal, FileText } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 type ChatMessage = {
   sender: "user" | "bot"
@@ -220,13 +221,23 @@ export default function AndxChatbot() {
           </div>
           {/* Glowing underline */}
           <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00E6B8] to-transparent opacity-60" />
-          <button
-            className="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-2 text-xs text-[#CFCFCF] hover:text-white transition"
-            onClick={() => setShowSystemPrompt((prev) => !prev)}
-          >
-            <SlidersHorizontal size={14} />
-            System Prompt
-          </button>
+          <div className="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-3">
+            <Link
+              href="/resume"
+              className="flex items-center gap-1.5 text-xs text-[#00E6B8] hover:text-[#00E6B8]/80 transition font-medium"
+            >
+              <FileText size={14} />
+              Resume Builder
+            </Link>
+            <div className="h-3 w-px bg-[#CFCFCF]/20" />
+            <button
+              className="flex items-center gap-2 text-xs text-[#CFCFCF] hover:text-white transition"
+              onClick={() => setShowSystemPrompt((prev) => !prev)}
+            >
+              <SlidersHorizontal size={14} />
+              System Prompt
+            </button>
+          </div>
         </header>
 
         {showSystemPrompt && (

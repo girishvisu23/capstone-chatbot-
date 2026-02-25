@@ -1,17 +1,22 @@
 import { NextRequest, NextResponse } from "next/server"
 import OpenAI from "openai"
 
-const HF_TOKEN = process.env.HF_TOKEN
 const HF_BASE_URL = process.env.HF_BASE_URL ?? "https://router.huggingface.co/v1"
 const DEFAULT_MODEL = process.env.HF_CHAT_MODEL ?? "Qwen/Qwen3-Next-80B-A3B-Instruct:novita"
 
-const client = new OpenAI({
-  apiKey: HF_TOKEN,
-  baseURL: HF_BASE_URL,
-})
+let _client: OpenAI | null = null
+function getClient(): OpenAI {
+  if (!_client) {
+    _client = new OpenAI({
+      apiKey: process.env.HF_TOKEN ?? "",
+      baseURL: HF_BASE_URL,
+    })
+  }
+  return _client
+}
 
 export async function POST(request: NextRequest) {
-  if (!HF_TOKEN) {
+  if (!process.env.HF_TOKEN) {
     console.error("Chat API error", "Missing HF_TOKEN environment variable")
     return NextResponse.json(
       { error: "Server misconfigured: missing Hugging Face token." },
@@ -44,7 +49,7 @@ export async function POST(request: NextRequest) {
       ...sanitized,
     ]
 
-    const completion = await client.chat.completions.create({
+    const completion = await getClient().chat.completions.create({
       model: DEFAULT_MODEL,
       messages: hfMessages,
       temperature: 0.7,
